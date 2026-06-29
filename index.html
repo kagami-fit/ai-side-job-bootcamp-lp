@@ -1,0 +1,1783 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI副業ブートキャンプ | 30日でAIを副業の武器に変える</title>
+  <style>
+    /* Design tokens */
+    :root {
+      --bg: oklch(11.0% 0.076 264.1);
+      --surface: oklch(19.5% 0.062 279.0);
+      --fg: oklch(97.7% 0.011 274.9);
+      --muted: oklch(75.7% 0.135 290.5);
+      --border: oklch(33.4% 0.152 282.0);
+      --accent: oklch(74.6% 0.137 221.7);
+      --violet: oklch(61.8% 0.239 297.5);
+      --deep: oklch(7% 0.055 265);
+      --panel: color-mix(in oklch, var(--surface) 76%, black 24%);
+      --line: color-mix(in oklch, var(--accent) 44%, var(--violet) 56%);
+      --success: oklch(72% 0.13 158);
+      --warn: oklch(78% 0.12 72);
+      --danger: oklch(65% 0.17 26);
+      --font-display: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+      --font-body: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+      --font-mono: "SFMono-Regular", "Menlo", "Consolas", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--deep);
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 78% 8%, color-mix(in oklch, var(--accent) 26%, transparent) 0, transparent 24rem),
+        radial-gradient(circle at 15% 12%, color-mix(in oklch, var(--violet) 24%, transparent) 0, transparent 18rem),
+        linear-gradient(180deg, var(--bg) 0%, var(--deep) 38%, oklch(9% 0.07 268) 100%);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background:
+        linear-gradient(115deg, transparent 0 40%, color-mix(in oklch, var(--violet) 18%, transparent) 40.2% 40.5%, transparent 41%),
+        linear-gradient(100deg, transparent 0 64%, color-mix(in oklch, var(--accent) 15%, transparent) 64.2% 64.6%, transparent 65%),
+        repeating-linear-gradient(0deg, color-mix(in oklch, var(--accent) 8%, transparent) 0 1px, transparent 1px 72px),
+        repeating-linear-gradient(90deg, color-mix(in oklch, var(--violet) 7%, transparent) 0 1px, transparent 1px 72px);
+      opacity: .5;
+      mask-image: linear-gradient(180deg, black, transparent 68%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto 0 0 0;
+      height: 280px;
+      pointer-events: none;
+      z-index: -1;
+      background: url("assets/bottom-wave.png") center bottom / cover no-repeat;
+      opacity: .48;
+      mix-blend-mode: screen;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .page {
+      overflow: hidden;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid color-mix(in oklch, var(--border) 68%, transparent);
+      background: color-mix(in oklch, var(--bg) 82%, transparent);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--violet));
+      color: var(--fg);
+      font-size: 24px;
+      line-height: 1;
+      box-shadow: 0 0 24px color-mix(in oklch, var(--accent) 35%, transparent);
+    }
+
+    .brand small {
+      display: block;
+      margin-top: -3px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      color: color-mix(in oklch, var(--fg) 64%, transparent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: color-mix(in oklch, var(--fg) 76%, transparent);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 22px;
+      border: 1px solid color-mix(in oklch, var(--accent) 45%, var(--violet));
+      border-radius: 999px;
+      background: linear-gradient(100deg, var(--violet), var(--accent));
+      color: white;
+      font-weight: 800;
+      letter-spacing: .02em;
+      box-shadow: 0 0 24px color-mix(in oklch, var(--accent) 28%, transparent);
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+    .button:active { transform: translateY(0); }
+
+    .button.ghost {
+      background: color-mix(in oklch, var(--surface) 46%, transparent);
+      color: var(--fg);
+      box-shadow: none;
+    }
+
+    .icon {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 820px;
+      display: grid;
+      align-items: center;
+      padding: 82px 0 70px;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(118deg, transparent 0 29%, color-mix(in oklch, var(--accent) 22%, transparent) 29.1% 29.35%, transparent 29.55%),
+        linear-gradient(104deg, transparent 0 60%, color-mix(in oklch, var(--violet) 26%, transparent) 60.1% 60.42%, transparent 60.7%),
+        radial-gradient(ellipse at 78% 28%, color-mix(in oklch, var(--accent) 26%, transparent), transparent 34rem),
+        linear-gradient(180deg, color-mix(in oklch, var(--surface) 28%, transparent), transparent 56%);
+      opacity: .9;
+      mask-image: linear-gradient(180deg, black 0 82%, transparent 100%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 88px;
+      right: -118px;
+      z-index: -1;
+      width: min(760px, 56vw);
+      height: 620px;
+      border: 1px solid color-mix(in oklch, var(--accent) 34%, transparent);
+      background:
+        repeating-linear-gradient(90deg, color-mix(in oklch, var(--accent) 11%, transparent) 0 1px, transparent 1px 44px),
+        repeating-linear-gradient(0deg, color-mix(in oklch, var(--violet) 10%, transparent) 0 1px, transparent 1px 44px),
+        linear-gradient(145deg, color-mix(in oklch, var(--surface) 36%, transparent), color-mix(in oklch, var(--deep) 90%, transparent));
+      box-shadow: 0 0 90px color-mix(in oklch, var(--accent) 18%, transparent);
+      transform: skewX(-12deg);
+      opacity: .78;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr);
+      gap: 38px;
+      align-items: center;
+    }
+
+    .hero-panel {
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 18px;
+      padding: 7px 12px;
+      border: 1px solid color-mix(in oklch, var(--accent) 58%, transparent);
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--surface) 48%, transparent);
+      color: color-mix(in oklch, var(--fg) 90%, transparent);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      box-shadow: 0 0 26px color-mix(in oklch, var(--accent) 18%, transparent);
+    }
+
+    .hero-live::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 16px var(--accent);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--line);
+      box-shadow: 0 0 18px var(--accent);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      letter-spacing: 0;
+      line-height: 1.14;
+      text-wrap: pretty;
+    }
+
+    h1 {
+      max-width: 820px;
+      font-size: 86px;
+      font-weight: 900;
+      line-height: 1.02;
+      text-shadow: 0 0 38px color-mix(in oklch, var(--violet) 16%, transparent);
+    }
+
+    .headline-small {
+      display: block;
+      margin-bottom: 8px;
+      color: color-mix(in oklch, var(--fg) 84%, transparent);
+      font-size: 34px;
+      line-height: 1.15;
+    }
+
+    .headline-keep {
+      display: inline-block;
+    }
+
+    .big-num {
+      display: inline-block;
+      margin-right: 14px;
+      font-size: 156px;
+      line-height: .84;
+      letter-spacing: 0;
+      background: linear-gradient(160deg, var(--violet) 12%, var(--accent) 88%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px color-mix(in oklch, var(--violet) 28%, transparent);
+    }
+
+    .hero-copy {
+      max-width: 670px;
+      margin-top: 26px;
+      color: color-mix(in oklch, var(--fg) 82%, transparent);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .hero-actions .button:first-child {
+      min-height: 58px;
+      padding-inline: 30px;
+      font-size: 17px;
+      box-shadow:
+        0 0 28px color-mix(in oklch, var(--accent) 32%, transparent),
+        0 18px 48px rgba(0, 0, 0, .34);
+    }
+
+    .hero-offer-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .hero-offer-strip span {
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      border: 1px solid color-mix(in oklch, var(--border) 72%, transparent);
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--deep) 54%, transparent);
+      color: color-mix(in oklch, var(--fg) 78%, transparent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .proof-card,
+    .neon-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid color-mix(in oklch, var(--border) 72%, var(--accent));
+      border-radius: 8px;
+      background:
+        linear-gradient(145deg, color-mix(in oklch, var(--panel) 78%, transparent), color-mix(in oklch, var(--deep) 82%, transparent)),
+        radial-gradient(circle at 100% 0, color-mix(in oklch, var(--accent) 18%, transparent), transparent 42%);
+      box-shadow: inset 0 0 0 1px color-mix(in oklch, white 4%, transparent);
+    }
+
+    .proof-card {
+      min-height: 108px;
+      padding: 17px;
+      box-shadow:
+        inset 0 0 0 1px color-mix(in oklch, white 4%, transparent),
+        0 0 28px color-mix(in oklch, var(--accent) 10%, transparent);
+    }
+
+    .proof-card svg {
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .proof-card b {
+      display: block;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 650px;
+      isolation: isolate;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      inset: 8px -12px 46px 32px;
+      border: 1px solid color-mix(in oklch, var(--accent) 48%, transparent);
+      border-radius: 8px;
+      background:
+        repeating-linear-gradient(90deg, color-mix(in oklch, var(--accent) 10%, transparent) 0 1px, transparent 1px 42px),
+        repeating-linear-gradient(0deg, color-mix(in oklch, var(--violet) 9%, transparent) 0 1px, transparent 1px 42px),
+        radial-gradient(ellipse at 52% 36%, color-mix(in oklch, var(--accent) 24%, transparent), transparent 34%),
+        linear-gradient(135deg, color-mix(in oklch, var(--surface) 40%, transparent), color-mix(in oklch, var(--deep) 90%, transparent));
+      transform: skewX(-10deg);
+      box-shadow:
+        0 0 76px color-mix(in oklch, var(--violet) 20%, transparent),
+        inset 0 0 70px rgba(255, 255, 255, .04);
+    }
+
+    .hero-orbit::before,
+    .hero-orbit::after {
+      content: "";
+      position: absolute;
+      left: 9%;
+      right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      box-shadow: 0 0 22px var(--accent);
+    }
+
+    .hero-orbit::before { top: 24%; }
+    .hero-orbit::after { bottom: 20%; }
+
+    .hero-ribbon {
+      position: absolute;
+      top: 26px;
+      right: 18px;
+      z-index: 3;
+      padding: 9px 16px;
+      border: 1px solid color-mix(in oklch, var(--accent) 70%, var(--violet));
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--bg) 84%, transparent);
+      color: color-mix(in oklch, var(--fg) 92%, transparent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      box-shadow: 0 0 30px color-mix(in oklch, var(--violet) 22%, transparent);
+    }
+
+    .hero-metric-stack {
+      position: absolute;
+      top: 108px;
+      left: 0;
+      z-index: 3;
+      display: grid;
+      gap: 10px;
+      width: 218px;
+    }
+
+    .hero-metric {
+      padding: 14px 16px;
+      border: 1px solid color-mix(in oklch, var(--border) 78%, var(--accent));
+      border-radius: 8px;
+      background: color-mix(in oklch, var(--surface) 66%, transparent);
+      box-shadow: 0 0 24px color-mix(in oklch, var(--accent) 13%, transparent);
+    }
+
+    .hero-metric span {
+      display: block;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .hero-metric strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .hero-person {
+      position: absolute;
+      right: 34px;
+      bottom: 62px;
+      z-index: 2;
+      width: min(510px, 90%);
+      filter:
+        drop-shadow(0 42px 58px rgba(0, 0, 0, .62))
+        drop-shadow(0 0 34px color-mix(in oklch, var(--accent) 18%, transparent));
+    }
+
+    .hero-person img {
+      width: 100%;
+      object-fit: contain;
+    }
+
+    .hero-badge {
+      position: absolute;
+      right: 0;
+      bottom: 10px;
+      z-index: 4;
+      width: 342px;
+      padding: 24px;
+      text-align: center;
+      border: 1px solid color-mix(in oklch, var(--accent) 72%, var(--violet));
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 50% 0, color-mix(in oklch, var(--accent) 18%, transparent), transparent 58%),
+        color-mix(in oklch, var(--surface) 78%, transparent);
+      box-shadow:
+        0 0 34px color-mix(in oklch, var(--violet) 28%, transparent),
+        0 22px 60px rgba(0, 0, 0, .32);
+    }
+
+    .hero-badge strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    .hero-badge span {
+      display: block;
+      margin: 7px 0 18px;
+      color: color-mix(in oklch, var(--fg) 72%, transparent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .06em;
+    }
+
+    section {
+      position: relative;
+      padding: 76px 0;
+    }
+
+    .section-head {
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+
+    .section-head h2 {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 36px;
+      font-weight: 900;
+    }
+
+    .section-head h2::before,
+    .section-head h2::after {
+      content: "";
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--muted) 70%, transparent));
+    }
+
+    .section-head h2::after {
+      background: linear-gradient(90deg, color-mix(in oklch, var(--muted) 70%, transparent), transparent);
+    }
+
+    .section-head p {
+      max-width: 62ch;
+      margin: 16px auto 0;
+      color: color-mix(in oklch, var(--fg) 72%, transparent);
+    }
+
+    .accent-text {
+      color: var(--accent);
+      text-shadow: 0 0 20px color-mix(in oklch, var(--accent) 32%, transparent);
+    }
+
+    .problems {
+      border-block: 1px solid color-mix(in oklch, var(--border) 58%, transparent);
+      background:
+        radial-gradient(circle at 0 100%, color-mix(in oklch, var(--violet) 14%, transparent), transparent 28rem),
+        color-mix(in oklch, var(--deep) 78%, transparent);
+    }
+
+    .problem-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 44px;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0;
+      list-style: none;
+    }
+
+    .problem-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      color: color-mix(in oklch, var(--fg) 82%, transparent);
+      font-weight: 700;
+    }
+
+    .check {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      border: 1px solid currentColor;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .benefit {
+      padding: 14px 14px 26px;
+      min-height: 402px;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .benefit-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      margin: 0 0 20px;
+      overflow: hidden;
+      border: 1px solid color-mix(in oklch, var(--accent) 44%, transparent);
+      border-radius: 8px;
+      background: color-mix(in oklch, var(--surface) 54%, black);
+      box-shadow: 0 0 28px color-mix(in oklch, var(--violet) 20%, transparent);
+    }
+
+    .benefit-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .14), transparent 24%),
+        radial-gradient(circle at 88% 18%, color-mix(in oklch, var(--accent) 24%, transparent), transparent 32%);
+      pointer-events: none;
+    }
+
+    .benefit-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .benefit-copy {
+      padding: 0 8px;
+    }
+
+    .benefit .icon {
+      width: 32px;
+      height: 32px;
+      margin: 0 0 14px;
+      color: var(--muted);
+      filter: drop-shadow(0 0 12px color-mix(in oklch, var(--violet) 36%, transparent));
+    }
+
+    .benefit h3 {
+      margin-bottom: 12px;
+      color: color-mix(in oklch, var(--accent) 82%, white);
+      font-size: 18px;
+    }
+
+    .benefit p {
+      margin: 0;
+      color: color-mix(in oklch, var(--fg) 72%, transparent);
+      font-size: 14px;
+    }
+
+    .curriculum {
+      background: color-mix(in oklch, var(--bg) 76%, black);
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .week {
+      position: relative;
+      min-height: 235px;
+      padding: 22px 18px;
+      clip-path: polygon(0 0, 92% 0, 100% 12%, 100% 100%, 0 100%);
+    }
+
+    .week small {
+      display: block;
+      color: color-mix(in oklch, var(--fg) 54%, transparent);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .week .num {
+      display: block;
+      margin: 3px 0 16px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .week h3 {
+      min-height: 44px;
+      font-size: 17px;
+      line-height: 1.32;
+    }
+
+    .week ul {
+      margin: 16px 0 0;
+      padding-left: 1.1em;
+      color: color-mix(in oklch, var(--fg) 72%, transparent);
+      font-size: 13px;
+    }
+
+    .note {
+      margin: 18px 0 0;
+      color: color-mix(in oklch, var(--fg) 56%, transparent);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .workflow-stage {
+      position: relative;
+      margin-top: 10px;
+      padding: 34px 28px 30px;
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid color-mix(in oklch, var(--border) 66%, transparent);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 16% 18%, color-mix(in oklch, var(--accent) 18%, transparent), transparent 18rem),
+        radial-gradient(circle at 88% 0%, color-mix(in oklch, var(--violet) 18%, transparent), transparent 19rem),
+        linear-gradient(135deg, color-mix(in oklch, var(--surface) 86%, transparent), color-mix(in oklch, var(--deep) 76%, transparent));
+      box-shadow: inset 0 0 38px color-mix(in oklch, var(--accent) 10%, transparent);
+    }
+
+    .workflow-stage::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: 78px;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--violet) 78%, transparent), var(--accent), color-mix(in oklch, var(--fg) 70%, transparent), transparent);
+      background-size: 220% 100%;
+      box-shadow: 0 0 24px color-mix(in oklch, var(--accent) 45%, transparent);
+      opacity: .78;
+      animation: workflowRail 5s linear infinite;
+    }
+
+    .workflow-stage::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: 68px;
+      left: 8%;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow:
+        0 0 0 8px color-mix(in oklch, var(--accent) 14%, transparent),
+        0 0 30px color-mix(in oklch, var(--accent) 80%, transparent);
+      animation: workflowDot 7s cubic-bezier(.64, 0, .2, 1) infinite;
+    }
+
+    .workflow-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .flow-step {
+      position: relative;
+      min-height: 258px;
+      padding: 22px 18px 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+      clip-path: none;
+      animation: flowFloat 5.8s ease-in-out infinite;
+      animation-delay: calc(var(--i) * .14s);
+    }
+
+    .flow-step:first-child {
+      clip-path: none;
+    }
+
+    .flow-step::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), color-mix(in oklch, var(--violet) 86%, var(--accent) 14%), transparent);
+      opacity: .88;
+    }
+
+    .flow-step::after {
+      content: "";
+      position: absolute;
+      right: -46px;
+      top: -50px;
+      width: 132px;
+      height: 132px;
+      border-radius: 999px;
+      background: radial-gradient(circle, color-mix(in oklch, var(--accent) 22%, transparent), transparent 64%);
+      opacity: .8;
+      pointer-events: none;
+    }
+
+    .flow-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .flow-step .num {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 1px solid color-mix(in oklch, var(--accent) 54%, transparent);
+      border-radius: 14px;
+      background: color-mix(in oklch, var(--accent) 12%, transparent);
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      box-shadow: 0 0 22px color-mix(in oklch, var(--accent) 18%, transparent);
+    }
+
+    .flow-label {
+      color: color-mix(in oklch, var(--muted) 76%, white 24%);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+
+    .flow-step h3 {
+      margin: 0;
+      color: var(--fg);
+      font-size: 24px;
+      line-height: 1.18;
+    }
+
+    .flow-step p {
+      margin: 0;
+      color: color-mix(in oklch, var(--fg) 72%, transparent);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .flow-output {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid color-mix(in oklch, var(--border) 48%, transparent);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: color-mix(in oklch, var(--accent) 70%, white 30%);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+
+    .flow-output::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px color-mix(in oklch, var(--accent) 78%, transparent);
+    }
+
+    @keyframes workflowRail {
+      from { background-position: 180% 0; }
+      to { background-position: -40% 0; }
+    }
+
+    @keyframes workflowDot {
+      0%, 8% { left: 8%; transform: scale(.82); opacity: .35; }
+      18%, 78% { opacity: 1; }
+      92%, 100% { left: calc(92% - 22px); transform: scale(1); opacity: .28; }
+    }
+
+    @keyframes flowFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes workflowRailY {
+      from { background-position: 0 180%; }
+      to { background-position: 0 -40%; }
+    }
+
+    @keyframes workflowDotY {
+      0%, 8% { top: 34px; transform: scale(.82); opacity: .35; }
+      18%, 78% { opacity: 1; }
+      92%, 100% { top: calc(100% - 58px); transform: scale(1); opacity: .28; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .workflow-stage::before,
+      .workflow-stage::after,
+      .flow-step {
+        animation: none !important;
+      }
+    }
+
+    .voices {
+      background:
+        linear-gradient(180deg, color-mix(in oklch, var(--deep) 80%, transparent), color-mix(in oklch, var(--bg) 84%, transparent)),
+        radial-gradient(circle at 84% 20%, color-mix(in oklch, var(--accent) 11%, transparent), transparent 25rem);
+    }
+
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .voice-card {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 18px;
+      min-height: 240px;
+      padding: 18px;
+    }
+
+    .voice-photo {
+      align-self: stretch;
+      min-height: 196px;
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 50% 20%, color-mix(in oklch, var(--accent) 24%, transparent), transparent 48%),
+        linear-gradient(180deg, color-mix(in oklch, var(--surface) 62%, black), var(--deep));
+      overflow: hidden;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+    }
+
+    .voice-photo img {
+      width: 134%;
+      max-width: none;
+      filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .45));
+    }
+
+    .voice-card h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .voice-card p {
+      margin: 0 0 12px;
+      color: color-mix(in oklch, var(--fg) 74%, transparent);
+      font-size: 13px;
+    }
+
+    .voice-card .meta {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .faq {
+      background: color-mix(in oklch, var(--deep) 88%, black);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+    }
+
+    .faq-item {
+      border: 1px solid color-mix(in oklch, var(--border) 66%, transparent);
+      border-radius: 8px;
+      background: color-mix(in oklch, var(--surface) 44%, transparent);
+      overflow: hidden;
+    }
+
+    .faq-button {
+      width: 100%;
+      min-height: 58px;
+      border: 0;
+      background: transparent;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 18px;
+      text-align: left;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .faq-button::-webkit-details-marker,
+    .faq-button::marker {
+      display: none;
+      content: "";
+    }
+
+    .faq-button span:first-child {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .faq-button b {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: .08em;
+    }
+
+    .plus {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      position: relative;
+    }
+
+    .plus::before,
+    .plus::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+      transform: translate(-50%, -50%);
+      transition: transform .2s ease;
+    }
+
+    .plus::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    .faq-item[open] .plus::after {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    .faq-answer {
+      padding: 0 18px 18px 50px;
+      color: color-mix(in oklch, var(--fg) 72%, transparent);
+      font-size: 14px;
+    }
+
+    .final-cta {
+      padding-bottom: 108px;
+      text-align: center;
+    }
+
+    .final-cta .panel {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid color-mix(in oklch, var(--accent) 44%, var(--violet));
+      border-radius: 8px;
+      padding: 58px 28px;
+      background:
+        radial-gradient(circle at 10% 90%, color-mix(in oklch, var(--violet) 28%, transparent), transparent 22rem),
+        radial-gradient(circle at 90% 18%, color-mix(in oklch, var(--accent) 20%, transparent), transparent 20rem),
+        color-mix(in oklch, var(--surface) 58%, transparent);
+      box-shadow: 0 0 60px color-mix(in oklch, var(--accent) 14%, transparent);
+    }
+
+    .final-cta h2 {
+      font-size: 42px;
+    }
+
+    .final-cta p {
+      max-width: 58ch;
+      margin: 18px auto 28px;
+      color: color-mix(in oklch, var(--fg) 78%, transparent);
+    }
+
+    .final-cta .footer-visual {
+      width: min(100%, 900px);
+      min-height: 176px;
+      margin: 0 auto 26px;
+    }
+
+    .final-cta .footer-visual img {
+      height: 196px;
+      object-position: center 46%;
+    }
+
+    .lead-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      max-width: 900px;
+      margin: 28px auto 0;
+    }
+
+    .field {
+      min-height: 52px;
+      width: 100%;
+      border: 1px solid color-mix(in oklch, var(--border) 76%, transparent);
+      border-radius: 8px;
+      background: color-mix(in oklch, var(--deep) 54%, transparent);
+      color: var(--fg);
+      padding: 0 16px;
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 18%, transparent);
+    }
+
+    .form-message {
+      min-height: 24px;
+      margin-top: 14px;
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .footer {
+      border-top: 1px solid color-mix(in oklch, var(--border) 64%, transparent);
+      padding: 30px 0 28px;
+      color: color-mix(in oklch, var(--fg) 54%, transparent);
+      font-size: 12px;
+      background:
+        radial-gradient(circle at 50% 0%, color-mix(in oklch, var(--accent) 10%, transparent), transparent 42%),
+        color-mix(in oklch, var(--bg) 92%, black);
+    }
+
+    .footer-visual {
+      position: relative;
+      width: min(100% - 40px, 1120px);
+      margin: 0 auto 24px;
+      min-height: 210px;
+      overflow: hidden;
+      border: 1px solid color-mix(in oklch, var(--border) 66%, transparent);
+      border-radius: 28px;
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.28);
+      isolation: isolate;
+    }
+
+    .footer-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 32, 0.86), rgba(0, 0, 32, 0.32) 48%, rgba(0, 0, 32, 0.78)),
+        radial-gradient(circle at 46% 42%, color-mix(in oklch, var(--accent) 18%, transparent), transparent 42%);
+      pointer-events: none;
+    }
+
+    .footer-visual::after {
+      content: "";
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      left: 22px;
+      z-index: 2;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--line) 70%, transparent), transparent);
+      box-shadow: 0 0 18px color-mix(in oklch, var(--accent) 34%, transparent);
+      pointer-events: none;
+    }
+
+    .footer-visual img {
+      display: block;
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      object-position: center 50%;
+      filter: saturate(0.86) contrast(1.08) brightness(0.74);
+      transform: scale(1.01);
+    }
+
+    .footer-visual-label {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: rgba(0, 0, 32, 0.56);
+      color: color-mix(in oklch, var(--fg) 86%, white);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+    }
+
+    .footer .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .mobile-cta {
+      display: none;
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      left: 14px;
+      z-index: 30;
+    }
+
+    .mobile-cta .button { width: 100%; }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero { min-height: auto; padding: 54px 0 56px; }
+      .hero::after { top: 420px; right: -160px; width: 84%; height: 470px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      h1 { font-size: 58px; }
+      .headline-small { font-size: 25px; }
+      .big-num { font-size: 112px; }
+      .hero-copy { font-size: 18px; }
+      .hero-visual { width: min(640px, 100%); min-height: 560px; margin: 0 auto; }
+      .hero-orbit { inset: 18px 12px 54px 34px; }
+      .hero-ribbon { top: 18px; right: 42px; }
+      .hero-metric-stack { top: 82px; left: 8px; width: 214px; }
+      .hero-person { right: 50%; bottom: 72px; width: 440px; transform: translateX(46%); }
+      .hero-badge { right: 50%; bottom: 0; transform: translateX(50%); }
+      .benefit-grid, .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .workflow-stage { padding: 28px 20px; }
+      .workflow-stage::before {
+        top: 42px;
+        bottom: 42px;
+        left: 42px;
+        right: auto;
+        width: 2px;
+        height: auto;
+        background: linear-gradient(180deg, transparent, color-mix(in oklch, var(--violet) 78%, transparent), var(--accent), color-mix(in oklch, var(--fg) 70%, transparent), transparent);
+        background-size: 100% 220%;
+        animation: workflowRailY 5s linear infinite;
+      }
+      .workflow-stage::after {
+        top: 34px;
+        left: 31px;
+        animation: workflowDotY 6.8s cubic-bezier(.64, 0, .2, 1) infinite;
+      }
+      .workflow-grid { grid-template-columns: 1fr; gap: 12px; }
+      .flow-step {
+        min-height: auto;
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 8px 16px;
+        padding: 20px;
+        animation: none;
+      }
+      .flow-top {
+        grid-row: 1 / 4;
+        align-self: start;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .flow-output { margin-top: 4px; }
+      .voice-grid { grid-template-columns: 1fr; }
+      .voice-card { min-height: 210px; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .lead-form { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 15px; }
+      .wrap { width: min(100% - 28px, 1120px); }
+      .nav { min-height: 66px; }
+      .brand strong { font-size: 14px; }
+      .brand small { font-size: 8px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .topbar .button { display: none; }
+      h1 { font-size: 43px; }
+      .headline-small { font-size: 19px; }
+      .big-num { display: block; margin: 0 0 12px; font-size: 92px; }
+      .hero-live { font-size: 10px; letter-spacing: .06em; }
+      .hero-actions .button,
+      .hero-actions .button:first-child { width: 100%; }
+      .hero-offer-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-offer-strip span { justify-content: center; padding-inline: 8px; font-size: 11px; }
+      .hero-copy { font-size: 16px; }
+      .hero-proof { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 470px; }
+      .hero-orbit { inset: 14px -18px 64px 8px; }
+      .hero-ribbon { top: 8px; right: 0; font-size: 10px; }
+      .hero-metric-stack { top: 48px; left: 0; width: 176px; gap: 8px; }
+      .hero-metric { padding: 10px 12px; }
+      .hero-metric span { font-size: 8px; }
+      .hero-metric strong { font-size: 13px; }
+      .hero-person { right: -28px; bottom: 88px; width: 345px; transform: none; }
+      .hero-badge { right: 0; bottom: 0; width: 100%; transform: none; }
+      section { padding: 58px 0; }
+      .section-head h2 { font-size: 27px; gap: 12px; }
+      .section-head h2::before,
+      .section-head h2::after { width: 36px; }
+      .problem-list,
+      .benefit-grid,
+      .week-grid,
+      .workflow-grid { grid-template-columns: 1fr; }
+      .workflow-stage { padding: 22px 14px; border-radius: 22px; }
+      .workflow-stage::before { left: 37px; }
+      .workflow-stage::after { left: 26px; }
+      .flow-step { grid-template-columns: 48px 1fr; padding: 17px 14px; }
+      .flow-step h3 { font-size: 22px; }
+      .flow-label { font-size: 9px; }
+      .voice-card { grid-template-columns: 92px 1fr; gap: 14px; }
+      .voice-photo { min-height: 168px; }
+      .faq-answer { padding-left: 18px; }
+      .final-cta h2 { font-size: 31px; }
+      .footer { padding-top: 30px; }
+      .footer-visual {
+        width: min(100% - 28px, 1120px);
+        min-height: 156px;
+        margin-bottom: 20px;
+        border-radius: 22px;
+      }
+      .footer-visual img { height: 170px; object-position: center 48%; }
+      .footer-visual-label {
+        left: 16px;
+        bottom: 16px;
+        max-width: calc(100% - 32px);
+        min-height: 30px;
+        font-size: 10px;
+      }
+      .footer .wrap { flex-direction: column; align-items: flex-start; }
+      .mobile-cta { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="wrap nav">
+        <a class="brand" href="#top" aria-label="AI副業ブートキャンプ トップへ">
+          <span class="brand-mark">AI</span>
+          <span>
+            <strong>副業ブートキャンプ</strong>
+            <small>AI SIDE JOB BOOTCAMP</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="主要ナビゲーション">
+          <a href="#benefits">得られること</a>
+          <a href="#curriculum">カリキュラム</a>
+          <a href="#voices">受講生の声</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <button class="button" type="button" data-scroll-form>
+          無料説明会へ
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" data-od-id="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-panel">
+            <div class="hero-live">無料説明会 受付中</div>
+            <div class="eyebrow">AI SIDE JOB BOOTCAMP</div>
+            <h1><span class="headline-small">知識ゼロから</span><span class="big-num">30日</span>で、AIを副業の<span class="headline-keep">武器に変える。</span></h1>
+            <p class="hero-copy">ChatGPTの使い方で終わらせず、制作・提案・案件獲得まで進める実践型ブートキャンプ。あなたの時間とスキルを、収入につながるアウトプットへ変える。</p>
+            <div class="hero-actions">
+              <button class="button" type="button" data-scroll-form>
+                無料説明会に申し込む
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+              <a class="button ghost" href="#curriculum">30日間の内容を見る</a>
+            </div>
+            <div class="hero-offer-strip" aria-label="無料説明会の特徴">
+              <span>参加無料</span>
+              <span>オンライン開催</span>
+              <span>初心者OK</span>
+            </div>
+            <div class="hero-proof" aria-label="講座の特徴">
+              <div class="proof-card">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <b>1日たったの<br>60分から</b>
+              </div>
+              <div class="proof-card">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14"/><path d="M8 17V7h8v10"/><path d="M4 20h16"/></svg>
+                <b>AI初心者でも<br>安心のカリキュラム</b>
+              </div>
+              <div class="proof-card">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V8"/><path d="M10 19V5"/><path d="M16 19v-8"/><path d="M22 19V3"/><path d="m16 11 6-8"/></svg>
+                <b>案件獲得まで<br>徹底サポート</b>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-orbit"></div>
+            <div class="hero-ribbon">AI SIDE JOB</div>
+            <div class="hero-metric-stack">
+              <div class="hero-metric">
+                <span>Daily Work</span>
+                <strong>1日60分から</strong>
+              </div>
+              <div class="hero-metric">
+                <span>Output</span>
+                <strong>制作物づくり</strong>
+              </div>
+              <div class="hero-metric">
+                <span>Support</span>
+                <strong>案件獲得まで伴走</strong>
+              </div>
+            </div>
+            <div class="hero-person">
+              <img src="assets/hero-cutout.png" alt="" />
+            </div>
+            <div class="hero-badge">
+              <strong>無料説明会 受付中</strong>
+              <span>オンライン開催 | 参加無料</span>
+              <button class="button" type="button" data-scroll-form>申し込みフォームへ</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="problems" data-od-id="problems">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>こんな悩み、ありませんか？</h2>
+          </div>
+          <ul class="problem-list">
+            <li><span class="check">✓</span><span>副業を始めたいが、何から手をつけていいかわからない</span></li>
+            <li><span class="check">✓</span><span>スキルがなく、稼げるイメージが持てない</span></li>
+            <li><span class="check">✓</span><span>AIに興味はあるが、難しそうで一歩踏み出せない</span></li>
+            <li><span class="check">✓</span><span>副業で収入を得たいが、継続できるか不安</span></li>
+            <li><span class="check">✓</span><span>本業が忙しく、学ぶ時間が確保できない</span></li>
+            <li><span class="check">✓</span><span>情報が多すぎて、何が正しいのかわからない</span></li>
+          </ul>
+          <p class="note">その悩み、AI副業ブートキャンプが<span class="accent-text">すべて解決</span>します。</p>
+        </div>
+      </section>
+
+      <section id="benefits" data-od-id="benefits">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>この講座で<span class="accent-text">得られること</span></h2>
+          </div>
+          <div class="benefit-grid">
+            <article class="neon-card benefit">
+              <figure class="benefit-media">
+                <img src="assets/benefit-ai-skill.png" alt="ノートPCからAIネットワークが立ち上がるビジュアル" loading="lazy">
+              </figure>
+              <div class="benefit-copy">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M8.2 14.8A6 6 0 1 1 16 14.7c-.9.7-1 1.2-1 2.3H9c0-1.1-.1-1.6-.8-2.2Z"/></svg>
+                <h3>AI活用スキル</h3>
+                <p>ChatGPTをはじめとした生成AIを、業務効率化やコンテンツ作成に使う基礎が身につく。</p>
+              </div>
+            </article>
+            <article class="neon-card benefit">
+              <figure class="benefit-media">
+                <img src="assets/benefit-practice.png" alt="実践課題とチェックリストが発光するビジュアル" loading="lazy">
+              </figure>
+              <div class="benefit-copy">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+                <h3>仕事に繋がる実践力</h3>
+                <p>実案件を想定した課題とフィードバックで、すぐに使えるスキルが残る。</p>
+              </div>
+            </article>
+            <article class="neon-card benefit">
+              <figure class="benefit-media">
+                <img src="assets/benefit-client-acquisition.png" alt="提案書と握手を表す発光ビジュアル" loading="lazy">
+              </figure>
+              <div class="benefit-copy">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17 6 12l5-5"/><path d="m13 7 5 5-5 5"/></svg>
+                <h3>案件獲得ノウハウ</h3>
+                <p>提案文、ポートフォリオ、営業テンプレートまで、初案件の獲得に必要な型を学ぶ。</p>
+              </div>
+            </article>
+            <article class="neon-card benefit">
+              <figure class="benefit-media">
+                <img src="assets/benefit-recurring-income.png" alt="継続収入の循環と成長グラフを表すビジュアル" loading="lazy">
+              </figure>
+              <div class="benefit-copy">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M8 19v-7"/><path d="M12 19V9"/><path d="M16 19v-4"/><path d="M20 19V7"/></svg>
+                <h3>継続的な収入基盤</h3>
+                <p>単発で終わらせず、継続案件や長期契約に繋がる仕組みづくりを学ぶ。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="curriculum" id="curriculum" data-od-id="curriculum">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>カリキュラム<span class="accent-text">30日間</span></h2>
+          </div>
+          <div class="week-grid">
+            <article class="neon-card week">
+              <small>Week</small><span class="num">01</span>
+              <h3>AIの基礎と可能性</h3>
+              <ul><li>AIの基礎知識</li><li>主要ツールの使い方</li><li>副業活用事例の理解</li></ul>
+            </article>
+            <article class="neon-card week">
+              <small>Week</small><span class="num">02</span>
+              <h3>AI活用スキル習得</h3>
+              <ul><li>プロンプト設計の基礎</li><li>文章・画像・資料作成</li><li>業務効率化テクニック</li></ul>
+            </article>
+            <article class="neon-card week">
+              <small>Week</small><span class="num">03</span>
+              <h3>実践課題でスキル定着</h3>
+              <ul><li>実案件を想定した課題</li><li>講師からのフィードバック</li><li>改善とブラッシュアップ</li></ul>
+            </article>
+            <article class="neon-card week">
+              <small>Week</small><span class="num">04</span>
+              <h3>案件獲得の準備</h3>
+              <ul><li>ポートフォリオ作成</li><li>提案文・営業テンプレート</li><li>価格設定・契約の基礎</li></ul>
+            </article>
+            <article class="neon-card week">
+              <small>Week</small><span class="num">05</span>
+              <h3>案件獲得・収益化</h3>
+              <ul><li>営業実践・初案件獲得</li><li>納品までの進め方</li><li>継続案件への繋げ方</li></ul>
+            </article>
+          </div>
+          <p class="note">週5日・1日60分の学習を想定したカリキュラムです。</p>
+        </div>
+      </section>
+
+      <section data-od-id="workflow">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>実践ワークフロー</h2>
+            <p>インプットから案件応募まで、手を動かす順番が見える5ステップ。</p>
+          </div>
+          <div class="workflow-stage" aria-label="実践ワークフローの5ステップ">
+            <div class="workflow-grid">
+              <article class="neon-card flow-step" style="--i: 0">
+                <div class="flow-top"><span class="num">01</span><span class="flow-label">INPUT</span></div>
+                <h3>学ぶ</h3>
+                <p>動画講義でAIの使いどころと制作の型を短時間で掴む。</p>
+                <span class="flow-output">AI活用の型を掴む</span>
+              </article>
+              <article class="neon-card flow-step" style="--i: 1">
+                <div class="flow-top"><span class="num">02</span><span class="flow-label">BUILD</span></div>
+                <h3>作る</h3>
+                <p>課題に沿って、提案時に見せられる成果物を形にする。</p>
+                <span class="flow-output">制作物を用意する</span>
+              </article>
+              <article class="neon-card flow-step" style="--i: 2">
+                <div class="flow-top"><span class="num">03</span><span class="flow-label">REVIEW</span></div>
+                <h3>磨く</h3>
+                <p>フィードバックを受けて、納品前提の品質まで整える。</p>
+                <span class="flow-output">改善ポイントを反映</span>
+              </article>
+              <article class="neon-card flow-step" style="--i: 3">
+                <div class="flow-top"><span class="num">04</span><span class="flow-label">SHOW</span></div>
+                <h3>見せる</h3>
+                <p>ポートフォリオと提案文で、自分の価値を伝えられる状態にする。</p>
+                <span class="flow-output">提案の準備が整う</span>
+              </article>
+              <article class="neon-card flow-step" style="--i: 4">
+                <div class="flow-top"><span class="num">05</span><span class="flow-label">EARN</span></div>
+                <h3>稼ぐ</h3>
+                <p>案件応募から初回提案まで進め、収入化の入口に立つ。</p>
+                <span class="flow-output">案件獲得へ進む</span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="voices" id="voices" data-od-id="voices">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>受講生の声</h2>
+          </div>
+          <div class="voice-grid">
+            <article class="neon-card voice-card">
+              <div class="voice-photo"><img src="assets/profile-side.png" alt="会社員の受講生イメージ" /></div>
+              <div>
+                <h3>会社員から副業で月10万円を達成</h3>
+                <p>AIの知識はゼロでしたが、わかりやすいカリキュラムと課題のおかげで、30日後には初案件を獲得できました。</p>
+                <span class="meta">会社員・20代男性</span>
+              </div>
+            </article>
+            <article class="neon-card voice-card">
+              <div class="voice-photo"><img src="assets/profile-woman.png" alt="事務職の受講生イメージ" /></div>
+              <div>
+                <h3>スキルゼロから自信がつきました</h3>
+                <p>AIを使うことで、今まで自分には無理だと思っていた仕事にも挑めるようになりました。</p>
+                <span class="meta">事務職・30代女性</span>
+              </div>
+            </article>
+            <article class="neon-card voice-card">
+              <div class="voice-photo"><img src="assets/profile-tablet.png" alt="フリーランス志望の受講生イメージ" /></div>
+              <div>
+                <h3>フリーランスとして独立を目指します</h3>
+                <p>ポートフォリオの作り方や営業のやり方まで具体的に教えてもらえたので、次の一歩が明確になりました。</p>
+                <span class="meta">フリーランス志望・30代男性</span>
+              </div>
+            </article>
+          </div>
+          <p class="note">個人の感想であり、成果を保証するものではありません。</p>
+        </div>
+      </section>
+
+      <section class="faq" id="faq" data-od-id="faq">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>よくあるご質問</h2>
+          </div>
+          <div class="faq-grid">
+            <details class="faq-item">
+              <summary class="faq-button"><span><b>Q.</b>AIの知識が全くなくても大丈夫ですか？</span><span class="plus"></span></summary>
+              <div class="faq-answer">はい。基礎用語と主要ツールの使い方から始めるため、未経験でも順番に進められます。</div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-button"><span><b>Q.</b>受講期間中に案件を獲得できますか？</span><span class="plus"></span></summary>
+              <div class="faq-answer">案件獲得を保証するものではありませんが、提案文・ポートフォリオ・営業準備まで扱います。</div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-button"><span><b>Q.</b>1日どのくらいの学習時間が必要ですか？</span><span class="plus"></span></summary>
+              <div class="faq-answer">目安は1日60分です。忙しい方でも進めやすいよう、短い講義と実践課題に分けています。</div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-button"><span><b>Q.</b>受講後もサポートはありますか？</span><span class="plus"></span></summary>
+              <div class="faq-answer">講座内で作成した成果物の改善や、案件応募時の相談に使えるサポート導線を用意しています。</div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-button"><span><b>Q.</b>パソコンのスペックはどの程度必要ですか？</span><span class="plus"></span></summary>
+              <div class="faq-answer">ブラウザでAIツールが使える環境であれば受講できます。高性能な編集PCは必須ではありません。</div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-button"><span><b>Q.</b>無料説明会では何をしますか？</span><span class="plus"></span></summary>
+              <div class="faq-answer">講座の進め方、学習内容、案件獲得までの流れを説明し、疑問点をその場で確認できます。</div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta" id="apply" data-od-id="apply">
+        <div class="wrap">
+          <div class="panel">
+            <div class="eyebrow">ONLINE BRIEFING</div>
+            <h2>未来の働き方を、今ここから。</h2>
+            <p>まずは無料説明会で、学習の流れ・必要な準備・自分に合う副業テーマを確認してください。</p>
+            <div class="footer-visual" aria-label="AI技術を象徴するチップ画像">
+              <img src="mqzfc6rp-igor-omilaev-eGGFZ5X2LnA-unsplash.jpg" alt="AIチップが光るテクノロジーイメージ" loading="lazy" decoding="async" />
+              <span class="footer-visual-label">AI SIDE JOB BOOTCAMP</span>
+            </div>
+            <form class="lead-form" id="lead-form" novalidate>
+              <label>
+                <span class="sr-only">お名前</span>
+                <input class="field" name="name" autocomplete="name" placeholder="お名前" required />
+              </label>
+              <label>
+                <span class="sr-only">メールアドレス</span>
+                <input class="field" name="email" type="email" autocomplete="email" placeholder="メールアドレス" required />
+              </label>
+              <button class="button" type="submit">
+                無料説明会に申し込む
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+            </form>
+            <div class="form-message" id="form-message" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <span>AI副業ブートキャンプ</span>
+        <span>無料説明会受付中 | オンライン開催</span>
+      </div>
+    </footer>
+
+    <div class="mobile-cta">
+      <button class="button" type="button" data-scroll-form>無料説明会に申し込む</button>
+    </div>
+  </div>
+
+  <script>
+    const scrollButtons = document.querySelectorAll("[data-scroll-form]");
+    const form = document.getElementById("lead-form");
+    const message = document.getElementById("form-message");
+
+    scrollButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = document.getElementById("apply");
+        const top = target.getBoundingClientRect().top + window.pageYOffset - 20;
+        window.scrollTo({ top, behavior: "smooth" });
+        setTimeout(() => {
+          const firstField = form.querySelector("input");
+          if (firstField) firstField.focus();
+        }, 520);
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get("name") || "").trim();
+      const email = String(data.get("email") || "").trim();
+      const emailOk = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+
+      form.querySelectorAll(".field").forEach((field) => {
+        field.removeAttribute("aria-invalid");
+      });
+
+      if (!name || !emailOk) {
+        const nameField = form.elements.namedItem("name");
+        const emailField = form.elements.namedItem("email");
+        if (!name && nameField) nameField.setAttribute("aria-invalid", "true");
+        if (!emailOk && emailField) emailField.setAttribute("aria-invalid", "true");
+        message.style.color = "var(--warn)";
+        message.textContent = "お名前と有効なメールアドレスを入力してください。";
+        return;
+      }
+
+      message.style.color = "var(--success)";
+      message.textContent = `${name}さん、無料説明会の仮申し込みを受け付けました。`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>

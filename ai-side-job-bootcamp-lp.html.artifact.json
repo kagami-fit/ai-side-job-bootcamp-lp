@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "AI副業ブートキャンプLP",
+  "entry": "ai-side-job-bootcamp-lp.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "primary": true,
+  "createdAt": "2026-06-29T09:42:46.541Z",
+  "updatedAt": "2026-06-29T09:42:46.547Z",
+  "metadata": {
+    "identifier": "ai-side-job-bootcamp-lp",
+    "artifactType": "text/html",
+    "inferred": false
+  }
+}
